@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas Digital Modern | Masuk ke Kelasmu</title>
+    <link rel="manifest" href="data:application/manifest+json,{&amp;quot;name&amp;quot;:&amp;quot;Kelas Digital&amp;quot;,&amp;quot;short_name&amp;quot;:&amp;quot;Kelas&amp;quot;,&amp;quot;start_url&amp;quot;:&amp;quot;.&amp;quot;,&amp;quot;display&amp;quot;:&amp;quot;standalone&amp;quot;,&amp;quot;background_color&amp;quot;:&amp;quot;#0a0a0a&amp;quot;,&amp;quot;theme_color&amp;quot;:&amp;quot;#00ff88&amp;quot;}">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <h1 class="typewriter"><span id="loginTypewriter"></span></h1>
+            <p class="login-subtitle">Masukkan nama siswa untuk memulai petualangan belajarmu! 🌌</p>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Nama lengkapmu..." maxlength="50">
+                <button id="enterBtn" class="enter-btn">
+                    <span>🚀 Masuk ke Kelas</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+            <p id="errorMsg" class="error"></p>
+        </div>
+        <!-- Creative Particles Canvas -->
+        <div class="particles"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- Main App -->
+<div id="mainApp" class="app hidden">
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+        
+        <!-- Sidebar Menu -->
+        <nav class="sidebar">
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">👤</div>
+                <h3 id="userName"></h3>
+                <div class="xp-bar">
+                    <div class="xp-progress" id="xpProgress"></div>
+                </div>
+                <span class="xp-text" id="xpText">0 XP</span>
+            </div>
+            <ul class="menu-list">
+                <li data-section="home" class="menu-item active"><span>🏠 Home</span></li>
+                <li data-section="jadwal" class="menu-item"><span>📅 Jadwal</span></li>
+                <li data-section="materi" class="menu-item"><span>📚 Materi</span></li>
+                <li data-section="tugas" class="menu-item"><span>✅ Tugas</span></li>
+                <li data-section="kelas" class="menu-item"><span>👥 Galeri Kelas</span></li>
+                <li data-section="profil" class="menu-item"><span>👤 Profil</span></li>
+                <li data-section="pengaturan" class="menu-item"><span>⚙️ Pengaturan</span></li>
+            </ul>
+            <button id="logoutBtn" class="logout">🚪 Keluar</button>
+        </nav>
+
+        <!-- Galeri Kelas Section -->
+        <section id="kelas" class="content-section">
+            <h2>👥 Anggota & Guru</h2>
+            <div class="guru-hero">
+                <div class="guru-card featured">
+                    <div class="guru-avatar">👨‍🏫</div>
+                    <h3>Mrs. Laras</h3>
+                    <p class="guru-role">Wali Kelas VII A</p>
+                    <p>Guru B.Inggris berpengalaman 5+ tahun. Spesialis persiapan Olimpiade &amp; SBMPTN. Selalu mengajar dengan semangat tinggi!</p>
+                    <div class="guru-stats">
+                        <span>⭐ 4.9/5</span>
+                        <span>📚 500+ siswa</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>📸 32 Anggota Kelas VII A</h3>
+            <div class="gallery-grid">
+                <div class="member-card" data-name="Ahmad Rizki">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Ahmad Rizki</h4>
+                    <span class="member-role">Ketua Kelas</span>
+                </div>
+                <div class="member-card" data-name="Siti Nurhaliza">
+                    <div class="member-avatar">👩</div>
+                    <h4>Siti Nurhaliza</h4>
+                    <span class="member-role">Wakil Ketua</span>
+                </div>
+                <div class="member-card" data-name="Muhammad Fajar">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Muh Fajar</h4>
+                    <span class="member-role">Sekretaris</span>
+                </div>
+                <div class="member-card" data-name="Dewi Sartika">
+                    <div class="member-avatar">👩</div>
+                    <h4>Dewi Sartika</h4>
+                </div>
+                <div class="member-card" data-name="Rizky Pratama">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Rizky Pratama</h4>
+                </div>
+                <div class="member-card" data-name="Ayu Lestari">
+                    <div class="member-avatar">👩</div>
+                    <h4>Ayu Lestari</h4>
+                </div>
+                <div class="member-card" data-name="Budi Santoso">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Budi Santoso</h4>
+                </div>
+                <div class="member-card" data-name="Citra Dewi">
+                    <div class="member-avatar">👩</div>
+                    <h4>Citra Dewi</h4>
+                </div>
+                <div class="member-card" data-name="Dedi Wijaya">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Dedi Wijaya</h4>
+                </div>
+                <div class="member-card" data-name="Eka Putri">
+                    <div class="member-avatar">👩</div>
+                    <h4>Eka Putri</h4>
+                </div>
+                <div class="member-card" data-name="Fajar Nugroho">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Fajar Nugroho</h4>
+                </div>
+                <div class="member-card" data-name="Gina Maharani">
+                    <div class="member-avatar">👩</div>
+                    <h4>Gina Maharani</h4>
+                </div>
+                <div class="member-card" data-name="Hendra Kurniawan">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Hendra Kurniawan</h4>
+                </div>
+                <div class="member-card" data-name="Indah Permata">
+                    <div class="member-avatar">👩</div>
+                    <h4>Indah Permata</h4>
+                </div>
+                <div class="member-card" data-name="Joko Widodo">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Joko Widodo</h4>
+                </div>
+                <div class="member-card" data-name="Kartika Sari">
+                    <div class="member-avatar">👩</div>
+                    <h4>Kartika Sari</h4>
+                </div>
+                <div class="member-card" data-name="Larasati">
+                    <div class="member-avatar">👩</div>
+                    <h4>Larasati</h4>
+                </div>
+                <div class="member-card" data-name="Maman Suparman">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Maman Suparman</h4>
+                </div>
+                <div class="member-card" data-name="Nadia Fitri">
+                    <div class="member-avatar">👩</div>
+                    <h4>Nadia Fitri</h4>
+                </div>
+                <div class="member-card" data-name="Oscar Antono">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Oscar Antono</h4>
+                </div>
+                <div class="member-card" data-name="Purnama Sari">
+                    <div class="member-avatar">👩</div>
+                    <h4>Purnama Sari</h4>
+                </div>
+                <div class="member-card" data-name="Qori Gustama">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Qori Gustama</h4>
+                </div>
+                <div class="member-card" data-name="Ratna Dewi">
+                    <div class="member-avatar">👩</div>
+                    <h4>Ratna Dewi</h4>
+                </div>
+                <div class="member-card" data-name="Surya Pratama">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Surya Pratama</h4>
+                </div>
+                <div class="member-card" data-name="Tika Ramadhani">
+                    <div class="member-avatar">👩</div>
+                    <h4>Tika Ramadhani</h4>
+                </div>
+                <div class="member-card" data-name="Umar Faruq">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Umar Faruq</h4>
+                </div>
+                <div class="member-card" data-name="Vina Kartika">
+                    <div class="member-avatar">👩</div>
+                    <h4>Vina Kartika</h4>
+                </div>
+                <div class="member-card" data-name="Wahyu Hidayat">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Wahyu Hidayat</h4>
+                </div>
+                <div class="member-card" data-name="Xena Putri">
+                    <div class="member-avatar">👩</div>
+                    <h4>Xena Putri</h4>
+                </div>
+                <div class="member-card" data-name="Yuda Saputra">
+                    <div class="member-avatar">🧑</div>
+                    <h4>Yuda Saputra</h4>
+                </div>
+                <div class="member-card" data-name="Zara Melati">
+                    <div class="member-avatar">👩</div>
+                    <h4>Zara Melati</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Floating Particles Effect -->
+            <div class="floating-elements">
+                <div class="float-item" style="--delay: 0s;">✨</div>
+                <div class="float-item" style="--delay: 2s;">⭐</div>
+                <div class="float-item" style="--delay: 4s;">🌟</div>
+                <div class="float-item" style="--delay: 6s;">💫</div>
+            </div>
+            
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <div class="home-hero">
+                    <h1 class="welcome-typewriter"><span id="welcomeText"></span></h1>
+                    <p class="hero-subtitle">Petualangan belajarmu dimulai di sini! 🚀</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" data-tilt>
+                        <h3>📖 Pelajaran Selesai</h3>
+                        <div class="stat-number" id="lessonsDone">0</div>
+                        <div class="stat-label">dari 50</div>
+                    </div>
+                    <div class="stat-card" data-tilt>
+                        <h3>✅ Tugas Selesai</h3>
+                        <div class="stat-number" id="tasksDone">0</div>
+                        <div class="stat-label">dari 20</div>
+                    </div>
+                    <div class="stat-card" data-tilt>
+                        <h3>⭐ Badge</h3>
+                        <div class="stat-number" id="badges">0</div>
+                        <div class="stat-label">Koleksi</div>
+                    </div>
+                    <div class="stat-card" data-tilt>
+                        <h3>🎯 Level</h3>
+                        <div class="stat-number" id="level">1</div>
+                        <div class="stat-label">Rookie</div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-btn primary" onclick="window.location.href='#'">✅ Lanjut Tugas</button>
+                    <button class="quick-btn secondary" onclick="window.location.href='#'">📚 Materi Baru</button>
+                    <button class="quick-btn accent" onclick="window.location.href='#'">📅 Cek Jadwal</button>
+                </div>
+            </section>
+
+            <!-- Jadwal Section -->
+            <section id="jadwal" class="content-section">
+                <h2>📅 Jadwal Kelas Minggu Ini</h2>
+                <div class="schedule-grid">
+                    <div class="day-card">
+                        <h4>Senin</h4>
+                        <ul>
+                            <li>08:00 - Matematika</li>
+                            <li>09:30 - Bahasa Indonesia</li>
+                        </ul>
+                    </div>
+                    <div class="day-card today">
+                        <h4>Selasa <span>(Hari Ini)</span></h4>
+                        <ul>
+                            <li>08:00 - IPA</li>
+                            <li>10:00 - Olahraga</li>
+                            <li>13:00 - Seni</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h4>Rabu</h4>
+                        <ul>
+                            <li>08:00 - IPS</li>
+                            <li>09:30 - Bahasa Inggris</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h4>Kamis</h4>
+                        <ul>
+                            <li>08:00 - Matematika</li>
+                            <li>10:00 - Agama</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Materi Section -->
+            <section id="materi" class="content-section">
+                <h2>📚 Materi Terbaru</h2>
+                <div class="materi-grid">
+                    <div class="materi-card" data-tilt>
+                        <h3>Matematika - Bab 5</h3>
+                        <p>Persamaan Linear</p>
+                        <button class="play-btn">▶️ Buka Video</button>
+                    </div>
+                    <div class="materi-card" data-tilt>
+                        <h3>IPA - Sistem Pencernaan</h3>
+                        <p>Proses pencernaan makanan di tubuh</p>
+                        <button class="play-btn">▶️ Buka Video</button>
+                    </div>
+                    <div class="materi-card" data-tilt>
+                        <h3>Bahasa Indonesia - Puisi</h3>
+                        <p>Menganalisis puisi Chairil Anwar</p>
+                        <button class="play-btn">▶️ Buka Video</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tugas Section -->
+            <section id="tugas" class="content-section">
+                <h2>✅ Daftar Tugas</h2>
+                <div class="tugas-list">
+                    <div class="tugas-item" data-task-id="1">
+                        <input type="checkbox" id="task1">
+                        <label for="task1">Latihan Matematika Bab 5 (Due: 25 Okt)</label>
+                        <span class="due">⏰ 2 hari lagi</span>
+                    </div>
+                    <div class="tugas-item" data-task-id="2">
+                        <input type="checkbox" id="task2">
+                        <label for="task2">Esai IPA Pencernaan (Due: 28 Okt)</label>
+                        <span class="due">⏰ 5 hari lagi</span>
+                    </div>
+                    <div class="tugas-item completed" data-task-id="3">
+                        <input type="checkbox" id="task3" checked>
+                        <label for="task3">Puisi Analisis (Due: 20 Okt)</label>
+                        <span class="due completed">✅ Selesai</span>
+                    </div>
+                </div>
+                <div class="badges">
+                    <h3>🏆 Badgemu</h3>
+                    <div id="badgeList"></div>
+                </div>
+            </section>
+
+            <!-- Profil Section -->
+            <section id="profil" class="content-section">
+                <h2>👤 Profil Siswa</h2>
+                <div class="profil-form">
+                    <div class="avatar-editor">
+                        <div class="avatar" id="editAvatar">👤</div>
+                        <input type="text" id="avatarInput" placeholder="Pilih emoji avatar" maxlength="2">
+                    </div>
+                    <input type="text" id="editNameInput" placeholder="Edit nama">
+                    <button id="saveProfil">💾 Simpan</button>
+                </div>
+                <div class="stats-detailed">
+                    <p><strong>Total XP:</strong> <span id="totalXP">0</span></p>
+                    <p><strong>Level:</strong> <span id="currentLevel">1</span></p>
+                </div>
+            </section>
+
+            <!-- Pengaturan Section -->
+            <section id="pengaturan" class="content-section">
+                <h2>⚙️ Pengaturan</h2>
+                <div class="settings-list">
+                    <label class="setting">
+                        Tema
+                        <select id="themeToggle">
+                            <option value="dark">Gelap 🌙</option>
+                            <option value="light">Terang ☀️</option>
+                        </select>
+                    </label>
+                    <label class="setting">
+                        Suara Efek
+                        <input type="checkbox" id="soundToggle" checked>
+                    </label>
+                    <label class="setting">
+                        Partikel Latar
+                        <input type="checkbox" id="particlesToggle" checked>
+                    </label>
+                    <button id="resetData" class="danger">🗑️ Reset Semua Data</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
